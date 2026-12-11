@@ -178,6 +178,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
           <h1 className="intro-names"><CoupleName onDark /></h1>
           <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
+          {o.showHashtag !== false && wedding.hashtag && <p className="intro-tag">{wedding.hashtag}</p>}
         </header>
 
         <button ref={envRef} className={`env ${sidePhotos.some(([side]) => side === "c") ? "env-3" : ""}`} onClick={onOpen} aria-label="Open the invitation">

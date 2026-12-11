@@ -4,14 +4,15 @@
 
 export const TIMELINE_ICONS = [
   "arrival", "guests-arrive", "entourage-call", "ceremony", "photos", "cocktail", "program",
-  "entrance", "feast", "cake", "dance", "speeches", "sendoff",
+  "entrance", "feast", "cake", "dance", "speeches", "sendoff", "car",
 ] as const;
 export type TimelineIcon = (typeof TIMELINE_ICONS)[number];
 
 // first match wins, so the more specific words come first
 const RULES: [RegExp, TimelineIcon][] = [
   [/entourage|call\s*time|assembl/, "entourage-call"],
-  [/send[\s-]*off|after[\s-]*party|exit|farewell|departure/, "sendoff"],
+  [/exit|departure|end of (the )?program/, "car"],
+  [/send[\s-]*off|after[\s-]*party|farewell/, "sendoff"],
   [/cocktail|drinks|aperitif/, "cocktail"],
   [/cake/, "cake"],
   [/dance|dancing/, "dance"],
@@ -20,8 +21,8 @@ const RULES: [RegExp, TimelineIcon][] = [
   [/entrance|newlywed|grand|introduc/, "entrance"],
   [/feast|dinner|lunch|meal|food|buffet/, "feast"],
   [/program|welcome|reception/, "program"],
-  [/ceremony|vows|wedding|mass|i do/, "ceremony"],
-  [/arriv|registration|guests/, "arrival"],
+  [/ceremony|vows|wedding|mass|i do/, "entrance"], // bride & groom
+  [/arriv|registration|guests/, "guests-arrive"],
 ];
 
 export function timelineIcon(item: { label: string; icon?: string }): string | null {

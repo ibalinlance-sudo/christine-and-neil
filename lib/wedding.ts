@@ -92,12 +92,13 @@ export const defaultWedding = {
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "1:30 PM", label: "Guest Arrival", place: "IGLESIA NG DIOS KAY CRISTO JESUS, HALIGI AT SUHAY NG KATOTOHANAN", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "2:00 PM", label: "Wedding Ceremony", place: "IGLESIA NG DIOS KAY CRISTO JESUS, HALIGI AT SUHAY NG KATOTOHANAN" },
+    { time: "1:30 PM", label: "Guest Arrival", place: "IGLESIA NG DIOS KAY CRISTO JESUS, HALIGI AT SUHAY NG KATOTOHANAN", note: "Kindly be seated 30 minutes before the ceremony", icon: "guests-arrive" },
+    { time: "2:00 PM", label: "Wedding Ceremony", place: "IGLESIA NG DIOS KAY CRISTO JESUS, HALIGI AT SUHAY NG KATOTOHANAN", icon: "entrance" },
     { time: "4:00 PM", label: "Pictorial", icon: "photos" },
     { time: "5:00 PM", label: "Cocktails", place: "Elegants Events Place, Resort and Catering Services" },
-    { time: "6:00 PM", label: "Wedding Reception & Program", place: "Elegants Events Place, Resort and Catering Services", icon: "entrance" },
+    { time: "6:00 PM", label: "Wedding Reception & Program", place: "Elegants Events Place, Resort and Catering Services", icon: "program" },
     { time: "7:00 PM", label: "Dinner", place: "Elegants Events Place, Resort and Catering Services", icon: "feast" },
+    { time: "3:00 PM", label: "Grand Exit", note: "End of the program", icon: "car" }, // TODO: tentative time from the couple — confirm
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -129,7 +130,7 @@ export const defaultWedding = {
 
   dressCode: {
     subtitle: "White & Gold · Beige", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guest-attire.webp", // attire illustration under the banner; "" = none (made from guestAttire.png)
+    guideImage: "/images/details/guest-attire.webp", // attire illustration, shown inside the "Guests" group; "" = none (made from guestAttire.png)
     showGuide: true,
     kind: "Semi-Formal Attire", // heading above the color circles; "" = none
     showMotif: true, // the color circles
@@ -217,30 +218,8 @@ export const defaultWedding = {
     { name: "Shiela Marie G. Maglaque", nickname: "", role: "Flower Girl", status: "approved" },
   ] as Invite[],
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
-  crew: [
-    {
-      title: "Wedding Singers & Musicians",
-      people: [
-        { name: "Leonila Mendoza", part: "Singer · Church" },
-        { name: "Leila Mendoza", part: "Singer · Church" },
-        { name: "John Mark De Castro", part: "Singer · Church" },
-        { name: "Deo Delos Santos", part: "Singer · Reception" },
-        { name: "Samuelson Maglaque", part: "Singer · Reception" },
-        { name: "David Granado", part: "Singer · Reception" },
-        { name: "Jordan Michael Dela Cruz", part: "Musician · Church" },
-        { name: "Lara Jane Baltazar", part: "Musician · Church" },
-      ],
-    },
-    {
-      title: "Wedding Coordinators",
-      people: [
-        { name: "Maria Cristina Delos Santos", part: "Master of Ceremony · Church" },
-        { name: "Leonila Mendoza", part: "Music · Church" },
-        { name: "Jepthe Dela Cruz", part: "Lights & Sounds · Church" },
-        { name: "Elegants", part: "Reception (overall)" },
-      ],
-    },
-  ] as CrewGroup[],
+  // (singers, musicians and coordinators removed at the couple's request)
+  crew: [] as CrewGroup[],
 
   invitation:
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
@@ -369,13 +348,14 @@ export const defaultWedding = {
     note: "Our ushers will be happy to help you find your seat.",
   },
 
-  // "FAQs" (the reminders section): a row of small photos, then short titled notes. Add, edit and reorder them in the dashboard (Reminders).
+  // "FAQs" (the reminders section): a gliding marquee of gold-framed photos, then short titled notes. Add, edit and reorder them in the dashboard (Reminders).
   reminders: {
     title: "Frequently Asked Questions",
     intro: "A few answers to help everyone enjoy our celebration.",
     photos: [
-      "/images/story/2023.webp", "/images/story/engagement.webp",
-      "/images/story/2025.webp", "/images/story/2026.webp",
+      "/images/story/2022.webp", "/images/story/2023.webp", "/images/story/engagement.webp",
+      "/images/story/2024.webp", "/images/story/2025.webp", "/images/story/2026.webp",
+      "/images/story/1st-year-anniversary.webp", "/images/story/mainpicture.webp",
     ] as string[],
     items: [
       { title: "What time should I arrive?", text: "We recommend arriving at the church by 1:30 PM, 30 minutes before the ceremony." },

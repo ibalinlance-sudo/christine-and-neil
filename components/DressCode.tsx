@@ -15,7 +15,10 @@ export default function DressCode() {
   const wedding = useWedding();
   const [open, setOpen] = useState<number | null>(null); // every group starts closed; tap one to open it
   const dc = wedding.dressCode;
-  const groups = dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden);
+  // the attire illustration is shown inside the Guests group (not under the banner); a group's own image wins
+  const guide = dc.showGuide !== false ? dc.guideImage : "";
+  const groups = (dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden))
+    .map((g) => (!g.image && guide && /guest/i.test(g.title) ? { ...g, image: guide } : g));
   const showMotif = dc.showMotif !== false && wedding.motif.length > 0;
 
   return (
@@ -31,12 +34,6 @@ export default function DressCode() {
         </div>
       </div>
       <div className="section dress-body" style={{ paddingTop: 30 }}>
-        {dc.showGuide !== false && dc.guideImage && (
-          <figure className="dress-guide reveal d1">
-            <img src={dc.guideImage} alt="Guest attire guide in the wedding colors" loading="lazy" decoding="async" />
-            <figcaption>Attire Inspiration</figcaption>
-          </figure>
-        )}
         <div className="narrow">
           {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
           {showMotif && (
@@ -49,7 +46,6 @@ export default function DressCode() {
               ))}
             </div>
           )}
-          {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
           {groups.length > 0 && (
             <div className="acc reveal d1">
               {groups.map((g, i) => {
@@ -90,6 +86,8 @@ export default function DressCode() {
               })}
             </div>
           )}
+          {/* the request to dress in the motif sits below the groups, on its own */}
+          {dc.intro && <p className="dress-note dress-note-end reveal d1">{highlightAttire(dc.intro)}</p>}
         </div>
       </div>
     </section>

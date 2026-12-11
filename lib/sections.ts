@@ -16,7 +16,7 @@ export const SECTIONS = [
   { key: "moments", label: "Shared moments", note: "Appears once guests upload photos — manage them in Snap & Share", anchor: "shared-moments", menu: "Shared Moments", edit: "snap" },
   { key: "invitation", label: "“With grateful hearts” invitation", anchor: "invitation", edit: "messages" },
   { key: "rsvp", label: "RSVP", anchor: "rsvp", menu: "RSVP", edit: "responses" },
-  { key: "wishes", label: "Wishes wall", note: "Hidden automatically until there are messages", anchor: "wishes", edit: "responses" },
+  { key: "wishes", label: "Messages from our loved ones", note: "Guests' messages from the RSVP form; invites guests to write one until the first arrives", anchor: "wishes", menu: "Messages", edit: "responses" },
   { key: "reminders", label: "FAQs", anchor: "reminders", menu: "FAQs", edit: "rsvp" },
   { key: "thanks", label: "Thank you note", anchor: "thanks", edit: "messages" },
   { key: "gifts", label: "Gifts", anchor: "gifts", menu: "Gifts", edit: "gifts" },

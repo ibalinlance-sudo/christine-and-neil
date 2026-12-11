@@ -1,24 +1,17 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { defaultWedding } from "@/lib/wedding";
 import { useWedding } from "./WeddingProvider";
 
-const SPOTLIGHT_MS = 2800;
-
-/** "FAQs": a fanned row of small photos, a title, and the questions as cards that open to show their answer. */
+/** "FAQs": a slowly gliding, gold-framed marquee of photos, a title, and the questions as cards that open to show their answer. */
 export default function Reminders() {
   const wedding = useWedding();
   const r = { ...defaultWedding.reminders, ...wedding.reminders };
   const items = (r.items ?? []).filter((it) => it.title || it.text);
-  const photos = (r.photos ?? []).filter(Boolean).slice(0, 6);
+  const photos = (r.photos ?? []).filter(Boolean).slice(0, 12);
+  // the strip is drawn twice back to back so it can loop seamlessly; short lists are repeated to fill wide screens
+  const reel = photos.length ? Array.from({ length: Math.ceil(8 / photos.length) }, () => photos).flat() : [];
 
-  // The photos are dealt out of a stack once the row scrolls into view, then a "spotlight" moves from photo to photo:
-  // the lit one rises, straightens and catches a sheen of light. Hover / tap a photo to bring it forward yourself.
-  const row = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [active, setActive] = useState(-1);
-  const [held, setHeld] = useState(false);
   // the question whose answer is showing (-1 = all closed); the first one starts open
   const [open, setOpen] = useState(0);
   const cards = useRef<(HTMLElement | null)[]>([]);
@@ -36,31 +29,22 @@ export default function Reminders() {
       if (by) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 520);
   };
-  useEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { setInView(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!inView || held || photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // first spotlight after the deal has finished
-    const start = setTimeout(() => setActive((a) => (a + 1) % photos.length), active < 0 ? 900 + photos.length * 110 : SPOTLIGHT_MS);
-    return () => clearTimeout(start);
-  }, [inView, held, active, photos.length]);
   return (
     <section id="reminders" className="section reminders grain">
       <div className="container gr">
-        {photos.length > 0 && (
-          <div ref={row} className={`gr-photos ${seen ? "is-dealt" : ""}`} aria-hidden onMouseLeave={() => setHeld(false)}>
-            {photos.map((src, i) => (
-              <span key={src + i} className={`gr-photo ${i === active ? "is-lit" : ""}`}
-                style={{ "--i": i - (photos.length - 1) / 2, "--k": i } as React.CSSProperties}
-                onMouseEnter={() => { setHeld(true); setActive(i); }} onClick={() => setActive(i)}>
-                <span className="gr-photo-in"><img src={src} alt="" loading="lazy" decoding="async" /></span>
-              </span>
-            ))}
+        {reel.length > 0 && (
+          <div className="gr-marquee" aria-hidden style={{ "--n": reel.length } as React.CSSProperties}>
+            <div className="gr-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="gr-reel">
+                  {reel.map((src, i) => (
+                    <span key={i} className="gr-frame" style={{ "--k": i } as React.CSSProperties}>
+                      <span className="gr-frame-in"><img src={src} alt="" loading="lazy" decoding="async" /></span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         )}
         <header className="gr-head reveal">

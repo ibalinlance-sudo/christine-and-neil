@@ -28,7 +28,7 @@ export default function DressCodeEditor({ c, up, connected }: { c: Wedding; up: 
       </Card>
 
       <Card title="Attire guide">
-        <Check checked={dc.showGuide !== false} onChange={(v) => set({ showGuide: v })}>Show the attire guide image</Check>
+        <Check checked={dc.showGuide !== false} onChange={(v) => set({ showGuide: v })}>Show the attire guide image (inside the “Guests” group)</Check>
         <PhotoPicker label="Image" value={dc.guideImage ?? ""} enabled={connected} keepPng maxEdge={2400} prefer="landscape"
           onChange={(v) => set({ guideImage: v })} hint="A wide picture with a transparent background (PNG) looks best." />
       </Card>

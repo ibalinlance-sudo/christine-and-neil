@@ -16,7 +16,8 @@ const initials = (name: string) => name.replace(/[^A-Za-z\s]/g, "").split(/\s+/)
 const excerpt = (m: string, n = 90) => (m.length > n ? m.slice(0, m.lastIndexOf(" ", n) > 30 ? m.lastIndexOf(" ", n) : n) + "…" : m);
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
-/** A compact, swipeable stack of wishes over drifting columns of photos and notes. */
+/** "Messages from Our Loved Ones": a compact, swipeable stack of guests' messages over drifting columns of photos and notes.
+ *  Always on the page (unless switched off); before the first message it invites guests to write one. */
 export default function Wishes() {
   const wedding = useWedding();
   const rsvpOn = !useHiddenSections().includes("rsvp");
@@ -86,15 +87,15 @@ export default function Wishes() {
   const cols = useMemo(() => {
     const ws = shuffle(wishes ?? []);
     const ps = shuffle(gallery);
-    if (!ws.length) return [];
+    if (!ws.length && !ps.length) return [];
     return [0, 1, 2, 3].map((c) => Array.from({ length: 6 }, (_, k): Tile => {
       const i = c * 3 + k;
-      return (k + c) % 2 === 0 && ps.length ? { kind: "photo", src: ps[i % ps.length] } : { kind: "wish", wish: ws[i % ws.length] };
+      return ((k + c) % 2 === 0 || !ws.length) && ps.length ? { kind: "photo", src: ps[i % ps.length] } : { kind: "wish", wish: ws[i % ws.length] };
     }));
   }, [wishes, gallery]);
 
-  // hidden until there is at least one wish (and when switched off in the dashboard)
-  if (wedding.rsvp.showWishes === false || !n || !current) return <section id="wishes" ref={ref} hidden />;
+  // hidden only when switched off in the dashboard; until the first message arrives it shows an invitation to write one
+  if (wedding.rsvp.showWishes === false || wishes === null) return <section id="wishes" ref={ref} hidden={wishes !== null} />;
 
   const stack = Array.from({ length: Math.min(3, n) }, (_, k) => wishes![(idx + k) % n]);
 
@@ -140,13 +141,20 @@ export default function Wishes() {
       <div className="wishes-inner">
         <header className="wishes-head">
           <p className="wishes-eyebrow">Love Notes</p>
-          <h2 className="wishes-title">Wishes for {wedding.bride} &amp; {wedding.groom}</h2>
-          <p className="wishes-count">{n} {n === 1 ? "wish" : "wishes"} and counting</p>
+          <h2 className="wishes-title">Messages from Our Loved Ones</h2>
+          <p className="wishes-count">{n ? `${n} ${n === 1 ? "message" : "messages"} for ${wedding.bride} & ${wedding.groom}` : `For ${wedding.bride} & ${wedding.groom}`}</p>
         </header>
 
-        <div className="ws-stack" tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Wishes"
+        <div className="ws-stack" tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Messages from our loved ones"
           onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          {!n && (
+            <figure className="ws-card ws-d0 ws-empty">
+              <span className="ws-watermark" aria-hidden><Monogram /></span>
+              <span className="ws-mark" aria-hidden>&ldquo;</span>
+              <blockquote className="ws-text">Your words mean the world to us. Be the first to leave a message for {wedding.bride} &amp; {wedding.groom}.</blockquote>
+            </figure>
+          )}
           {stack.map((w, k) => (
             <figure key={w.id} aria-hidden={k > 0} aria-live={k === 0 ? "polite" : undefined}
               className={`ws-card ws-d${k} ${k === 0 && dir < 0 ? "from-left" : ""} ${k === 0 && dx ? "is-drag" : ""}`}
@@ -168,18 +176,18 @@ export default function Wishes() {
 
         <div className="wish-nav">
           {n > 1 && (
-            <button type="button" onClick={() => go(-1)} aria-label="Previous wish">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous message">
               <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
             </button>
           )}
-          {rsvpOn && <button type="button" className="wishes-cta" onClick={openRsvp}>Leave a wish</button>}
+          {rsvpOn && <button type="button" className="wishes-cta" onClick={openRsvp}>Leave a message</button>}
           {n > 1 && (
-            <button type="button" onClick={() => go(1)} aria-label="Next wish">
+            <button type="button" onClick={() => go(1)} aria-label="Next message">
               <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
             </button>
           )}
         </div>
-        {n > 1 && <p className="wish-tip">Swipe or tap for the next wish · {(idx % n) + 1} of {n}</p>}
+        {n > 1 && <p className="wish-tip">Swipe or tap for the next message · {(idx % n) + 1} of {n}</p>}
       </div>
     </section>
   );
