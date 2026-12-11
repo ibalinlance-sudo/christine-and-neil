@@ -1258,6 +1258,7 @@ h1, h2, h3, h4, p { margin: 0; }
   border-color: color-mix(in srgb, var(--brown) 35%, transparent);
 }
 .gal-tag-name { display: inline-flex; align-items: center; gap: .45em; }
+@media (max-width: 759px) { .gal-tag-name { font-size: clamp(.95rem, 4.2vw, 1.25rem); letter-spacing: .04em; } }
 .gal-tag-copy {
   display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; flex-shrink: 0; padding: 0;
   border: 0; border-radius: 50%; background: none; color: inherit; font-size: .8em; cursor: pointer; opacity: .7; transition: opacity .2s, background .2s;
@@ -1683,8 +1684,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .gr { max-width: 760px; text-align: center; }
 /* luxury marquee: a full-width band between fine double gold rules, gold-framed photos gliding endlessly, faded at the edges */
 .gr-marquee {
-  --gap: clamp(16px, 3.4vw, 28px); --w: clamp(108px, 24vw, 168px);
-  position: relative; width: 100vw; margin: 0 0 clamp(30px, 6vw, 46px) calc(50% - 50vw); padding: clamp(18px, 3.4vw, 26px) 0;
+  --gap: clamp(8px, 1.8vw, 14px); --w: clamp(96px, 20vw, 144px);
+  position: relative; width: 100vw; margin: 0 0 clamp(24px, 5vw, 38px) calc(50% - 50vw); padding: clamp(12px, 2.4vw, 18px) 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -1698,28 +1699,23 @@ h1, h2, h3, h4, p { margin: 0; }
 .gr-track { display: flex; width: max-content; animation: grMarquee calc(var(--n) * 4.5s) linear infinite; }
 .gr-marquee:hover .gr-track { animation-play-state: paused; }
 .gr-reel { display: flex; align-items: center; gap: var(--gap); padding-right: var(--gap); }
-/* outer frame: gold gradient border with an ivory mat; every other photo sits a touch lower */
+/* outer frame: bold gold gradient border with an ivory mat; every other photo sits just slightly lower */
 .gr-frame {
-  --k: 0; position: relative; flex: none; width: var(--w); padding: 3px; border-radius: 4px;
+  --k: 0; position: relative; flex: none; width: var(--w); padding: 5px; border-radius: 4px;
   background: var(--gold-grad);
   box-shadow: 0 2px 4px rgba(121, 96, 58, .18), 0 16px 30px -10px rgba(135, 105, 60, .45);
   transition: transform .7s var(--ease), box-shadow .7s var(--ease);
 }
-.gr-frame:nth-child(even) { transform: translateY(10px); }
+.gr-frame:nth-child(even) { transform: translateY(4px); }
 .gr-frame:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 4px 8px rgba(121, 96, 58, .2), 0 26px 44px -12px rgba(135, 105, 60, .55); }
-/* small gold diamond between photos */
-.gr-frame::after {
-  content: ""; position: absolute; top: 50%; right: calc(var(--gap) / -2); width: 6px; height: 6px;
-  translate: 50% -50%; rotate: 45deg; background: var(--gold); opacity: .7;
-}
 .gr-frame-in {
-  position: relative; display: block; aspect-ratio: 3 / 4; padding: 5px; overflow: hidden;
+  position: relative; display: block; aspect-ratio: 3 / 4; padding: 3px; overflow: hidden;
   background: var(--ivory); border-radius: 2px;
 }
 /* fine inner gold hairline over the photo, like a gallery mount */
 .gr-frame-in::before {
-  content: ""; position: absolute; inset: 9px; z-index: 1; pointer-events: none;
-  border: 1px solid rgba(243, 227, 194, .75);
+  content: ""; position: absolute; inset: 6px; z-index: 1; pointer-events: none;
+  border: 1.5px solid rgba(243, 227, 194, .85);
 }
 /* a sheen of light sweeps across each frame in turn */
 .gr-frame-in::after {
